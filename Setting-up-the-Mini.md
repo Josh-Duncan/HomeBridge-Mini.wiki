@@ -1,6 +1,7 @@
 # Get Ubuntu Installed
 1. Install Ubuntu 16.04.  SSH Server is the only non default option that I installed.
 
+     ![Ubuntu 16.04](https://raw.githubusercontent.com/wiki/Josh-Duncan/HomeBridge-Mini/images/setup-Ubuntu-16.png)
 1. Update Ubuntu to 18.04
 
    1. Apply the updates
@@ -13,10 +14,14 @@
      ```
      sudo do-release-upgrade
      ```
+     ![Ubuntu 18.04](https://raw.githubusercontent.com/wiki/Josh-Duncan/HomeBridge-Mini/images/setup-Ubuntu-18.png)
+
 1. Update Ubuntu to 20.04
      ```
      sudo do-release-upgrade -d
      ```
+     ![Ubuntu 18.04](https://raw.githubusercontent.com/wiki/Josh-Duncan/HomeBridge-Mini/images/setup-Ubuntu-18.png)
+
 # Configure the OS
 Set the Mac Mini so that it will restart on a power failure.  
 > Thanks to [Dioxaz's workshop](http://dioxaz.free.fr/?p=320) for this solution, and explaining how to solve the problem for other models if this doesn't work.
@@ -83,6 +88,7 @@ Set the Mac Mini so that it will restart on a power failure.
      ```
      _NOTE: This is a good place to stop this guide, configure HomeBridge and install some modules..._
 
+     ![Ubuntu 18.04](https://raw.githubusercontent.com/wiki/Josh-Duncan/HomeBridge-Mini/images/setup-homebridge01.png)
 
 1. Set HomeBridge to start automatically
 ```
