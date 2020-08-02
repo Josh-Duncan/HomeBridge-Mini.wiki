@@ -30,7 +30,7 @@ Set the Mac Mini so that it will restart on a power failure.
 1. Create and update the rc.local file
 
      ```
-     nano /etc/rc.local
+     sudo nano /etc/rc.local
      ```
 
 2. Paste the following
@@ -55,7 +55,7 @@ Set the Mac Mini so that it will restart on a power failure.
 
 1. Set the command
      ```
-     setpci -s 0:03.0 0x7b.b=20
+     sudo setpci -s 0:03.0 0x7b.b=20
      ```
 1. Restart to test
 
@@ -65,11 +65,6 @@ Set the Mac Mini so that it will restart on a power failure.
 1. Install [Node.js](https://www.w3schools.com/nodejs/nodejs_intro.asp)
    ```
    sudo apt install nodejs
-   ```
-
-1. Install the Apple Bonjour compatibility library
-   ```
-   sudo apt-get install libavahi-compat-libdnssd-dev
    ```
 
 1. Install [Node Package Manager](https://www.freecodecamp.org/news/what-is-npm-a-node-package-manager-tutorial-for-beginners/)
@@ -86,15 +81,51 @@ Set the Mac Mini so that it will restart on a power failure.
      ```
      homebridge
      ```
-     _NOTE: This is a good place to stop this guide, configure HomeBridge and install some modules..._
 
      ![Ubuntu 18.04](https://raw.githubusercontent.com/wiki/Josh-Duncan/HomeBridge-Mini/images/setup-homebridge01.png)
 
-1. Install HomeBridge config UI
+1. Install [HomeBridge config UI](https://github.com/oznu/homebridge-config-ui-x/)
      ```
      sudo npm install -g --unsafe-perm homebridge-config-ui-x
      ```
+1. Set Homebridge to auto start
+     ```
+     sudo hb-service install
+     ```
 
+1. Configure the config.json file
+     ```
+     sudo nano ~/.homebridge/config.json
+     ```
+
+     ```
+     {
+     	"bridge": {
+     		"name": "Homebridge",
+     		"username": "CC:22:3D:E3:CE:30",
+     		"manufacturer": "homebridge.io",
+     		"model": "homebridge",
+     		"port": 51826,
+     		"pin": "031-45-154"
+     	},
+     	"description": "This is an example configuration file with one fake accessory and one fake platform. You can use this as a template for creating your own configuration file containing devices you actually own.",
+     	"ports": {
+     		"start": 52100,
+     		"end": 52150,
+     		"comment": "This section is used to control the range of ports that separate accessory (like camera or television) should be bind to."
+     	},
+     	"platforms": [{
+     		"platform": "config",
+     		"name": "Config",
+     		"port": 8080,
+     		"log": {
+			"method": "file",
+			"path": "/var/log/homebridge.log"
+		},
+     		"service": "homebridge"
+     	}]
+     }
+     ```
 
 1. Set HomeBridge to start automatically
 ```
