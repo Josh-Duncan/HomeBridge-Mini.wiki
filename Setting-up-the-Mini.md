@@ -90,6 +90,12 @@ Set the Mac Mini so that it will restart on a power failure.
 
      ![Ubuntu 18.04](https://raw.githubusercontent.com/wiki/Josh-Duncan/HomeBridge-Mini/images/setup-homebridge01.png)
 
+1. Install HomeBridge config UI
+     ```
+     sudo npm install -g --unsafe-perm homebridge-config-ui-x
+     ```
+
+
 1. Set HomeBridge to start automatically
 ```
 
