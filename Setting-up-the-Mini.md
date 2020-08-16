@@ -88,10 +88,6 @@ Set the Mac Mini so that it will restart on a power failure.
      ```
      sudo npm install -g --unsafe-perm homebridge-config-ui-x
      ```
-1. Set Homebridge to auto start
-     ```
-     sudo hb-service install
-     ```
 
 1. Configure the config.json file
      ```
@@ -127,13 +123,7 @@ Set the Mac Mini so that it will restart on a power failure.
      }
      ```
 
-1. Set HomeBridge to start automatically
-```
-
-```
-```
-
-```
-```
-
-```
+1. Set Homebridge to auto start
+     ```
+     sudo hb-service install --user %username%
+     ```
